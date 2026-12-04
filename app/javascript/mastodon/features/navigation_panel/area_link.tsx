@@ -9,7 +9,7 @@ const isAreaFeedLinkActive = (
   match: unknown,
   { pathname }: { pathname: string },
 ) => {
-  return !!match || pathname.startsWith('/areas');
+  return !!match || pathname === '/areas' || pathname.startsWith('/areas/');
 };
 
 /**
