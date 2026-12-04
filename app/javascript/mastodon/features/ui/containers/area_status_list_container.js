@@ -7,7 +7,8 @@ import { connect } from 'react-redux';
 
 import { debounce } from 'lodash';
 
-import { scrollTopTimeline, loadPending } from '../../../actions/timelines';
+import { loadPending } from '../../../actions/timelines';
+import { isNonStatusId, timelineScroll } from '../../../actions/timelines_typed';
 import StatusList from '../../../components/status_list';
 import { me } from '../../../initial_state';
 
@@ -17,7 +18,7 @@ const makeGetStatusIds = (pending = false) => createSelector([
   (state)           => state.get('statuses'),
 ], (columnSettings, statusIds, statuses) => {
   return statusIds.filter(id => {
-    if (id === null || id === 'inline-follow-suggestions') return true;
+    if (isNonStatusId(id)) return true;
 
     const statusForId = statuses.get(id);
 
@@ -58,11 +59,11 @@ const makeMapStateToProps = () => {
 const mapDispatchToProps = (dispatch, { timelineId }) => ({
 
   onScrollToTop: debounce(() => {
-    dispatch(scrollTopTimeline(timelineId, true));
+    dispatch(timelineScroll({ timelineId, top: true }));
   }, 100),
 
   onScroll: debounce(() => {
-    dispatch(scrollTopTimeline(timelineId, false));
+    dispatch(timelineScroll({ timelineId, top: false }));
   }, 100),
 
   onLoadPending: () => dispatch(loadPending(timelineId)),

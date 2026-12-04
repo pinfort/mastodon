@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-# rubocop:disable RSpec/DescribeClass
+# rubocop:disable-next RSpec/DescribeClass
 RSpec.describe 'Area configuration', type: :config do
   it 'loads account areas from hyogo-areas.json' do
     expect(Rails.application.config.account_area).to be_an(Array)
@@ -18,4 +18,3 @@ RSpec.describe 'Area configuration', type: :config do
     expect(Rails.application.config.instances_area_hash['kansai']).to include(nil, 'mastodos.com', 'minohdon.jp')
   end
 end
-# rubocop:enable RSpec/DescribeClass
