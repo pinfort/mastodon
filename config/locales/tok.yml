@@ -21,7 +21,6 @@ tok:
     self_follow_error: sina ken ala kute e sina
   admin:
     account_actions:
-      action: o ijo
       already_silenced: jan ni li jo e ken lili lon tenpo ni.
     accounts:
       approve: o wile
@@ -74,6 +73,3 @@ tok:
       search: o alasa
   privacy:
     search: o alasa
-  statuses:
-    visibilities:
-      public_long: ale li ken lukin e ni

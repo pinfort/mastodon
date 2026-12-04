@@ -87,4 +87,19 @@ describe('<AreaAvatar />', () => {
     expect(inner.className).toBe('account__avatar__area-unknown');
     expect(inner.textContent).toBe('未');
   });
+
+  it('appends an extra wrapper class when className is given', () => {
+    const account = makeAccount({ username: 'alice', acct: 'alice', area: 1 });
+    const { container } = render(
+      <AreaAvatar
+        account={account}
+        className='account__avatar__area-wrapper--status'
+      />,
+    );
+    const wrapper = container.firstChild as HTMLElement;
+
+    expect(wrapper.className).toBe(
+      'account__avatar__area-wrapper account__avatar__area-wrapper--status',
+    );
+  });
 });

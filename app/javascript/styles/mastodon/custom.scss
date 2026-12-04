@@ -185,6 +185,13 @@
   line-height: 15px;
 }
 
+// v5 status header (components/status/header.tsx) sizes the avatar via the
+// --avatar-size custom property (40px in feeds, 32px in threads), so anchor
+// the badge to the avatar's bottom-right edge instead of a fixed offset.
+.account__avatar__area-wrapper--status {
+  margin-inline-start: calc(var(--avatar-size, 46px) - 19px);
+}
+
 .account__avatar__area-unknown {
   @include avatar-area;
 
@@ -310,18 +317,4 @@
   margin: 0;
   background-color: rgba(200, 200, 200, 90%);
   color: #000;
-}
-
-.setting-select {
-  color: var(--color-text-primary);
-  border: none;
-  border-bottom: 2px solid var(--color-border-brand);
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  display: block;
-  font-family: inherit;
-  margin-bottom: 10px;
-  padding: 7px 0;
-  width: 100%;
-  background: var(--color-bg-secondary);
 }
