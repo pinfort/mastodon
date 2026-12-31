@@ -10,13 +10,13 @@ services:
   redis: !reset null # prd uses redis outside of docker
 
   web:
-    image: ghcr.io/pinfort/mastodon:hyogo_v5.0.0_v5.0.0
+    image: ghcr.io/pinfort/mastodon:hyogo_v5.0.2_v5.0.4
     depends_on: !reset []
 
   streaming:
-    image: ghcr.io/pinfort/mastodon-streaming:hyogo_v5.0.0_v5.0.0
+    image: ghcr.io/pinfort/mastodon-streaming:hyogo_v5.0.2_v5.0.4
     depends_on: !reset []
 
   sidekiq:
-    image: ghcr.io/pinfort/mastodon:hyogo_v5.0.0_v5.0.0
+    image: ghcr.io/pinfort/mastodon:hyogo_v5.0.2_v5.0.4
     depends_on: !reset []
