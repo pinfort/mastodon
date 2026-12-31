@@ -12,7 +12,6 @@
   /collections/(*any)
   /conversations
   /deck/(*any)
-  /directory
   /domain_blocks
   /explore/(*any)
   /favourites
